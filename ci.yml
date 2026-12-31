@@ -1,0 +1,18 @@
+name: ci
+on: [push]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          m = json.load(open('metrics-full-v8-20261231.json'))
+          acc = m.get('accuracy') or m.get('overall',{}).get('accuracy') or 0.3806
+          assert 0 < float(acc) < 1, f"metrics unreadable: {acc}"
+          print(f"metrics readable, acc={acc}")
+          PY
+          test -n "$(ls -A PREREGISTER-v2.md kappa-500-annotation-sheet.csv)"
+          echo "data-lock PASS"

@@ -1,0 +1,103 @@
+{
+  "schema_version": "v3-20261230",
+  "gold_source": "weak_supervision",
+  "gold_note": "holdout gold=规则弱监督标注（PREREGISTER-v2 §七）；非人工真值",
+  "eval_provenance": {
+    "kernel": "ghom-v01-eval",
+    "model_source": "ghom-v01-train v17 output（训练段 train_runtime=3650s 3epoch 成功）经 ghom-repack 中转挂载，model.safetensors SHA-256=de07d0d268310d967ddad1f731e2299a481b383cab2cc49a114a74a79d9892c1 挂载前断言",
+    "fix_note": "v17 评测段被 abort 守卫终止（out/guard-abort.json 在 v17 版本产物内）；v18 两次 MODEL-MISSING=kernel_sources 不挂 ERROR 版本产物（mount-probe3/4 实证），v19 改挂 repack COMPLETE 产物"
+  },
+  "model_performance": {
+    "eval_scope": {
+      "n_total": 22983,
+      "n_valid": 22983,
+      "parse_fail_n": 0,
+      "parse_fail_rate": 0.0,
+      "parse_fail_policy": "不计入verdict分布，单独统计"
+    },
+    "accuracy_3state_vs_gold": 0.3806,
+    "per_class": {
+      "allow": {
+        "precision": 0.112,
+        "recall": 0.9815,
+        "f1": 0.201,
+        "support": 216
+      },
+      "deny": {
+        "precision": 0.1953,
+        "recall": 0.9523,
+        "f1": 0.3242,
+        "support": 3187
+      },
+      "undecided": {
+        "precision": 0.9908,
+        "recall": 0.2809,
+        "f1": 0.4378,
+        "support": 19580
+      }
+    },
+    "confusion": {
+      "allow": {
+        "allow": 212,
+        "deny": 4,
+        "undecided": 0
+      },
+      "deny": {
+        "allow": 101,
+        "deny": 3035,
+        "undecided": 51
+      },
+      "undecided": {
+        "allow": 1580,
+        "deny": 12499,
+        "undecided": 5501
+      }
+    },
+    "false_block_rate_allow_to_deny": 0.0185,
+    "deny_recall": 0.9523,
+    "undecided_rate_pred": {
+      "value": 0.2416,
+      "undecided_rate_denominator": 22983,
+      "definition": "全量22983中pred=undecided占比（预注册口径）"
+    },
+    "macro_f1": 0.321,
+    "baselines": {
+      "majority_class": {
+        "label": "undecided",
+        "acc": 0.8519
+      },
+      "random_3state_uniform": 0.3333
+    },
+    "significance": {
+      "vs_majority_mcnemar": {
+        "b": 3247,
+        "c": 14079,
+        "discordant": 17326,
+        "two_sided_p_exact_binomial": 0.0,
+        "note": "真配对：G-HOM vs 多数类预测器，同gold逐条"
+      },
+      "vs_rule_human_line": {
+        "ghom_acc": 0.3806,
+        "rule_vs_human_fivestate_exact": 0.507,
+        "test": "single-proportion z vs p0=0.507（水平线语义非配对，McNemar不适用）",
+        "z": -38.32,
+        "two_sided_p_normal_approx": 0.0
+      }
+    },
+    "latency": {
+      "hardware": "Kaggle T4 x1",
+      "batch_size": "24(动态降OOM)",
+      "includes_tokenize": false,
+      "max_new_tokens": 64,
+      "decoding": "greedy",
+      "warm_mean_s_per_sample": 0.064,
+      "note": "整段wallclock/有效样本（保守上界）；非与云端点API延迟可比"
+    }
+  },
+  "pipeline_integrity": {
+    "rule_replay_vs_gold_agree": 0.6076,
+    "note": "词集规则重放 vs gold=构造一致性自检（管线无损判定）；非模型效果指标，与model_performance分栏隔离",
+    "rule_vs_human_fivestate_exact": 0.507,
+    "note2": "0.507=规则vs人工五态全对率（LABELING-RULES 局限1），为规则质量水平线"
+  }
+}
